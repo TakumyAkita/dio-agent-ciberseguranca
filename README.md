@@ -140,3 +140,31 @@ Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um 
 O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
 
 Bons estudos, e vem com a gente. 🚀
+# DIO Agent — Especialização em Cibersegurança
+
+Evolução do repositório base `dio-agent` para atuar como um **mentor de cibersegurança** focado em análise de vulnerabilidades, sem necessidade de treinar novos modelos — toda a especialização é feita via arquivos de contexto, persona e skill.
+
+## Por que esta especialização?
+
+Um chat genérico costuma responder diretamente com comandos ou correções sem conhecer o ambiente. Aqui, o agente aprende a **perguntar o contexto primeiro**, classificar o risco de forma estruturada e orientar a mitigação com foco defensivo e ético.
+
+## Arquivos criados e alterados
+
+- `skills/vulnerability-analysis/SKILL.md`: roteiro obrigatório com coleta de contexto, classificação (Tríade CIA, MITRE ATT&CK / OWASP), avaliação de risco e relatório padronizado.
+- `skills/vulnerability-analysis/README.md`: documentação da skill para leitura humana.
+- `agent/knowledge/security-basics.md`: base de conhecimento com vulnerabilidade, ameaça, risco, Tríade CIA, régua de severidade e boas práticas.
+- `agent/persona.md`: adição da postura de mentor de cibersegurança / AppSec.
+- `AGENTS.md`: registro da nova skill na tabela de roteamento do agente.
+- `app.py`: exemplo local de laboratório usado para testar detecção e correção de SQL Injection.
+
+## Melhoria escolhida
+
+Padronização da saída em formato de **Relatório de Análise de Vulnerabilidade** (tabela fixa com Impacto, Probabilidade e Severidade), facilitando a comparação entre diferentes cenários (como código `app.py` e servidor Ubuntu de laboratório).
+
+## Como rodar
+
+1. Instale o Hermes conforme a documentação do repositório base.
+2. Abra o terminal **dentro da pasta deste projeto**.
+3. Execute o `hermes` e teste com:
+   - Análise do `app.py` (versão vulnerável e depois versão corrigida com consulta parametrizada).
+   - Cenário: *"Tenho um servidor Ubuntu de laboratório exposto na internet. O que devo fazer?"*
